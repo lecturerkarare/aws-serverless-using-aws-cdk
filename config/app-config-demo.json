@@ -1,9 +1,12 @@
 {
-    "Project": {
-        "Name": "ServerlessCdk",
-        "Stage": "Demo",
-        "Account": "75157*******",
-        "Region": "us-east-2",
-        "Profile": "cdk-demo"
-    }
+  "Project": {
+    "Name": "DemoCdk",
+    "Stage": "Dev",
+    "Account": "337909742889",
+    "Region": "us-east-1"
+  },
+  "API": {
+    "BaseUrl": "https://rudvad68j2.execute-api.us-east-1.amazonaws.com/prod",
+    "BooksResource": "/books"
+  }
 }

@@ -1,16 +1,31 @@
 # AWS Serverless using AWS CDK
+# AWS Serverless Application using AWS CDK
 
-This repository describes how to implement basic patterns of [AWS Serverless](https://aws.amazon.com/serverless) using [AWS CDK](https://aws.amazon.com/cdk). AWS CDK is a great tool for serverless applications because it helps you manage multiple serverless resources in one place.
+This repository demonstrates how to build and deploy a fully serverless application using the [AWS Serverless](https://aws.amazon.com/serverless) ecosystem and [AWS CDK](https://aws.amazon.com/cdk).  
+The project implements common serverless patterns leveraging AWS Lambda, DynamoDB, SNS, S3, and API Gateway.
 
-Korean practice guide and demo is provided through the following video: [AWS DevAxConnect - AWS Serverless service development with AWS CDK](https://www.twitch.tv/videos/1070023684?collection=4wZXJvncHRaoEg).
+This project is part of my AWS DevOps and Cloud Engineering learning and practice portfolio.
 
-This project was implemented based on [AWS CDK Project Template for DevOps](https://github.com/aws-samples/aws-cdk-project-template-for-devops) for more fluent DevOps application.
+> **Author:** Moffat Gichure Maina  
+> **GitHub:** https://github.com/lecturerkarare  
+> **Project Repo:** https://github.com/lecturerkarare/aws-serverless-using-aws-cdk  
+> **Email:** moffatgichuremaina@gmail.com  
 
-Other "Using AWS CDK" series can be found in:
+---
 
-- [AWS ECS DevOps Using AWS CDK](https://github.com/aws-samples/aws-ecs-devops-using-aws-cdk)
-- [Amazon SageMaker Model Serving using AWS CDK](https://github.com/aws-samples/amazon-sagemaker-model-serving-using-aws-cdk)
-- [AWS IoT Greengrass Ver2 using AWS CDK](https://github.com/aws-samples/aws-iot-greengrass-v2-using-aws-cdk)
+##  Repository Structure
+
+This project follows the standard AWS CDK TypeScript boilerplate structure.
+
+It provisions:
+
+-  1 CDK Stack
+-  3 AWS Lambda functions
+-  S3 + SNS + DynamoDB integrations
+-  API Gateway endpoint
+
+Before deploying, configure `config/app-config-demo.json` with your AWS Account values.
+
 
 ## Contents
 
@@ -131,8 +146,8 @@ First of all, enter your project basic configuration in the follwoing document: 
     "Project": {
         "Name": "ServerlessCdk",
         "Stage": "Demo",
-        "Account": "75157*******",
-        "Region": "us-east-2",
+        "Account": "3779*******",
+        "Region": "us-east-1",
         "Profile": "cdk-demo"
     }
 }
@@ -248,3 +263,8 @@ See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more inform
 ## **License**
 
 This library is licensed under the MIT-0 License. See the LICENSE file.
+
+👨‍💻 Author: Moffat Gichure Maina
+📧 Email: moffatgichuremaina@gmail.com
+
+🔗 GitHub: https://github.com/lecturerkarare

@@ -1,15 +1,10 @@
 import os
 import json
-
 import boto3
 from botocore.exceptions import ClientError
 
 _table = None
 _table_name = os.environ.get('TABLE_NAME', 'ServerlessCdkDemo-ServerlessStack-ddb-table')
-
-
-def get_client(service):
-    return boto3.client(service)
 
 
 def get_resource(service):
@@ -33,30 +28,40 @@ def get_list(table):
         return None
 
 
-def create_response_body(books) -> str:
-    if books is not None:
-        body = {
-            'status': 'success',
-            'books': books
-        }
-    else:
-        body = {
-            'status': 'fail'
-        }
-
-    return json.dumps(body)
+def create_response(status, body):
+    return {
+        'statusCode': status,
+        'headers': {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type'
+        },
+        'body': json.dumps(body)
+    }
 
 
 def handle(event, context):
-    # print('event====>', json.dumps(event))
-
     table = get_table(_table_name)
+    method = event.get('httpMethod')
 
-    if event['httpMethod'] == 'GET':
+    # Handle CORS preflight
+    if method == 'OPTIONS':
+        return create_response(200, {'message': 'CORS ok'})
+
+    # GET: list all books
+    if method == 'GET':
         books = get_list(table)
-        body_str = create_response_body(books)
-        return {
-            'statusCode': 200,
-            'headers': {'Content-Type': 'application/json'},
-            'body': body_str
-        }
+        return create_response(200, {'status': 'success', 'books': books or []})
+
+    # POST: add a book
+    if method == 'POST':
+        try:
+            body = json.loads(event.get("body", "{}"))
+            table.put_item(Item=body)
+            return create_response(200, {'status': 'success', 'message': 'Book added', 'book': body})
+        except Exception as e:
+            return create_response(500, {'status': 'fail', 'error': str(e)})
+
+    # Unsupported HTTP method
+    return create_response(400, {'status': 'fail', 'message': 'Unsupported method'})
